@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CryptoMorning AI — Full Market Briefing in 60 Seconds</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;600;700;800https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swapdisplay=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --bg: #080b12;
+  --bg2: #0d1220;
+  --card: #111827;
+  --border: #1e2d45;
+  --orange: #f7931a;
+  --orange-dim: rgba(247,147,26,0.12);
+  --green: #00d395;
+  --green-dim: rgba(0,211,149,0.1);
+  --blue: #3b82f6;
+  --text: #e2e8f0;
+  --muted: #64748b;
+  --mono: 'Space Mono', monospace;
+  --sans: 'DM Sans', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  overflow-x: hidden;
+}
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 48px;
+  background: rgba(8,11,18,0.85);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border);
+}
+.nav-logo {
+  font-family: var(--mono); font-size: 14px; font-weight: 700;
+  color: var(--orange); letter-spacing: 0.05em;
+}
+.nav-links { display: flex; gap: 32px; align-items: center; }
+.nav-links a {
+  font-size: 13px; color: var(--muted); text-decoration: none;
+  transition: color 0.2s; letter-spacing: 0.03em;
+}
+.nav-links a:hover { color: var(--text); }
+.nav-cta {
+  background: var(--orange); color: #000 !important;
+  padding: 8px 20px; border-radius: 6px;
+  font-weight: 700 !important; font-size: 13px !important;
+  transition: opacity 0.2s !important;
+}
+.nav-cta:hover { opacity: 0.85; }
+
+/* HERO */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 120px 24px 80px;
+  position: relative; overflow: hidden;
+}
+
+.hero::before {
+  content: '';
+  position: absolute; top: -200px; left: 50%; transform: translateX(-50%);
+  width: 800px; height: 800px;
+  background: radial-gradient(ellipse, rgba(247,147,26,0.06) 0%, transparent 70%);
+  pointer-events: none;
+}
+
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--orange-dim); border: 1px solid rgba(247,147,26,0.3);
+  color: var(--orange); font-family: var(--mono);
+  font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+  padding: 6px 16px; border-radius: 20px;
+  margin-bottom: 32px;
+  animation: fadeUp 0.6s ease both;
+}
+
+.pulse { width: 6px; height: 6px; background: var(--orange); border-radius: 50%; animation: pulse 2s infinite; }
+@keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.8)} }
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 80px);
+  font-weight: 800; line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 24px;
+  animation: fadeUp 0.6s 0.1s ease both;
+}
+
+.hero h1 em {
+  font-style: normal;
+  background: linear-gradient(135deg, var(--orange), #fbbf24);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+
+.hero-sub {
+  font-size: clamp(16px, 2.5vw, 20px);
+  color: var(--muted); max-width: 560px;
+  line-height: 1.6; margin-bottom: 48px;
+  animation: fadeUp 0.6s 0.2s ease both;
+}
+
+.hero-actions {
+  display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+  margin-bottom: 72px;
+  animation: fadeUp 0.6s 0.3s ease both;
+}
+
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--orange); color: #000;
+  font-family: var(--sans); font-weight: 700; font-size: 16px;
+  padding: 16px 32px; border-radius: 8px;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  box-shadow: 0 0 40px rgba(247,147,26,0.25);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 60px rgba(247,147,26,0.4); }
+
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: transparent; color: var(--text);
+  font-family: var(--sans); font-weight: 600; font-size: 16px;
+  padding: 16px 32px; border-radius: 8px;
+  text-decoration: none; border: 1px solid var(--border);
+  transition: border-color 0.2s, background 0.2s;
+}
+.btn-secondary:hover { border-color: var(--muted); background: rgba(255,255,255,0.03); }
+
+/* STATS ROW */
+.stats-row {
+  display: flex; gap: 48px; flex-wrap: wrap; justify-content: center;
+  animation: fadeUp 0.6s 0.4s ease both;
+}
+.stat { text-align: center; }
+.stat-num { font-family: var(--mono); font-size: 28px; font-weight: 700; color: var(--orange); }
+.stat-label { font-size: 12px; color: var(--muted); margin-top: 4px; letter-spacing: 0.05em; }
+
+@keyframes fadeUp { from { opacity:0; transform:translateY(20px); } to { opacity:1; transform:translateY(0); } }
+
+/* DEMO SECTION */
+.section { padding: 100px 24px; max-width: 1100px; margin: 0 auto; }
+.section-label {
+  font-family: var(--mono); font-size: 11px; font-weight: 700;
+  color: var(--orange); letter-spacing: 0.15em; text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.section-title {
+  font-size: clamp(32px, 5vw, 52px); font-weight: 800;
+  letter-spacing: -0.03em; line-height: 1.1; margin-bottom: 16px;
+}
+.section-sub { font-size: 17px; color: var(--muted); line-height: 1.6; max-width: 560px; }
+
+/* SAMPLE OUTPUT */
+.demo-wrap { margin-top: 60px; position: relative; }
+.demo-glow {
+  position: absolute; top: -60px; left: 50%; transform: translateX(-50%);
+  width: 600px; height: 200px;
+  background: radial-gradient(ellipse, rgba(0,211,149,0.08), transparent 70%);
+  pointer-events: none;
+}
+
+.demo-card {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: 16px; overflow: hidden;
+  box-shadow: 0 40px 80px rgba(0,0,0,0.5);
+}
+
+.demo-topbar {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 20px;
+  background: #0d1220; border-bottom: 1px solid var(--border);
+}
+.demo-dots { display:flex; gap:7px; }
+.demo-dots span { width:12px;height:12px;border-radius:50%; }
+.demo-dots span:nth-child(1){background:#ff5f57}
+.demo-dots span:nth-child(2){background:#ffbd2e}
+.demo-dots span:nth-child(3){background:#28c840}
+.demo-topbar-title {
+  font-family: var(--mono); font-size: 12px; color: var(--muted);
+}
+.live-badge {
+  display:flex;align-items:center;gap:6px;
+  background:var(--green-dim);border:1px solid rgba(0,211,149,0.3);
+  color:var(--green);font-family:var(--mono);font-size:10px;font-weight:700;
+  padding:4px 10px;border-radius:20px;letter-spacing:0.08em;
+}
+.live-dot { width:5px;height:5px;border-radius:50%;background:var(--green);animation:pulse 1.5s infinite; }
+
+.demo-body { padding: 28px 32px; font-family: var(--mono); font-size: 12px; line-height: 1.8; }
+
+.demo-header-title {
+  text-align:center; margin-bottom: 20px;
+}
+.demo-header-title .sun { font-size:24px; }
+.demo-header-title h2 { font-size:14px;font-weight:700;letter-spacing:0.12em;color:#f0f6fc;margin-top:6px; }
+.demo-header-title .dt { font-size:11px;color:var(--muted);margin-top:3px; }
+
+.demo-divider { height:1px;background:var(--border);margin:16px 0; }
+
+.demo-section-label { font-size:11px;font-weight:700;color:#58a6ff;letter-spacing:0.12em;margin-bottom:12px; }
+
+.demo-macro-grid { display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-bottom:14px; }
+.demo-macro-card { background:#0d1220;border:1px solid var(--border);border-radius:8px;padding:12px; }
+.demo-macro-label { font-size:10px;color:var(--muted);margin-bottom:4px; }
+.demo-macro-price { font-size:16px;font-weight:700;color:#f0f6fc; }
+.demo-macro-change { font-size:11px;margin-top:2px; }
+.demo-macro-meta { font-size:9px;color:#4a5568;margin-top:3px; }
+
+.neg { color:#f85149; }
+.pos { color:var(--green); }
+
+.demo-sentiment {
+  display:flex;align-items:center;gap:14px;
+  background:#0d1220;border:1px solid var(--border);
+  border-radius:8px;padding:12px 16px;margin-bottom:16px;
+}
+.demo-fear-num { font-size:28px;font-weight:700;color:#f85149;min-width:48px; }
+.demo-fear-label { font-size:13px;font-weight:700;color:#f85149; }
+.demo-fear-desc { font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5; }
+
+.demo-watchlist { display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-bottom:16px; }
+.demo-token {
+  background:#0d1220;border:1px solid var(--border);border-radius:6px;
+  padding:8px 12px;display:flex;justify-content:space-between;align-items:center;
+}
+.demo-token-name { font-size:12px;font-weight:700;color:#f0f6fc;min-width:52px; }
+.demo-token-price { font-size:11px;color:#c9d1d9;flex:1;text-align:center; }
+.demo-token-ctx { font-size:9px;color:#4a5568;text-align:right;max-width:100px;line-height:1.3; }
+
+.demo-yields { display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px;margin-bottom:16px; }
+.demo-yield { background:#0d1220;border:1px solid var(--border);border-radius:6px;padding:10px; }
+.demo-yield-proto { font-size:10px;color:var(--muted);margin-bottom:3px; }
+.demo-yield-apy { font-size:18px;font-weight:700;color:var(--green); }
+.demo-yield-asset { font-size:9px;color:#4a5568;margin-top:2px; }
+
+.demo-whale-list { list-style:none;margin-bottom:16px; }
+.demo-whale-list li {
+  background:#0d1220;border:1px solid var(--border);border-radius:6px;
+  padding:9px 12px;margin-bottom:5px;font-size:11px;color:#c9d1d9;
+  line-height:1.5;display:flex;gap:9px;
+}
+.demo-whale-list li::before { content:"🐋";flex-shrink:0; }
+
+.demo-honest {
+  background:linear-gradient(135deg,rgba(124,58,237,0.07),rgba(6,182,212,0.07));
+  border:1px solid rgba(124,58,237,0.2);
+  border-radius:8px;padding:16px;font-size:11px;color:#c9d1d9;line-height:1.7;font-style:italic;
+}
+
+/* HOW IT WORKS */
+.how-section { padding: 100px 24px; background: var(--bg2); }
+.how-inner { max-width: 1100px; margin: 0 auto; }
+
+.steps { display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:60px; }
+.step { position:relative; }
+.step-num {
+  font-family:var(--mono);font-size:48px;font-weight:700;
+  color:var(--orange-dim);line-height:1;margin-bottom:16px;
+  -webkit-text-stroke:1px rgba(247,147,26,0.3);
+  color:transparent;
+}
+.step h3 { font-size:20px;font-weight:700;margin-bottom:10px; }
+.step p { font-size:15px;color:var(--muted);line-height:1.6; }
+.step-connector {
+  position:absolute;top:28px;right:-16px;
+  width:32px;height:2px;
+  background:linear-gradient(90deg,var(--border),transparent);
+}
+
+/* COMMANDS */
+.commands-section { padding:100px 24px; max-width:1100px;margin:0 auto; }
+.commands-grid { display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:48px; }
+.cmd-card {
+  background:var(--card);border:1px solid var(--border);border-radius:10px;
+  padding:16px 20px;display:flex;align-items:flex-start;gap:16px;
+  transition:border-color 0.2s,transform 0.2s;
+}
+.cmd-card:hover { border-color:rgba(247,147,26,0.3);transform:translateY(-2px); }
+.cmd-code {
+  font-family:var(--mono);font-size:13px;font-weight:700;
+  color:var(--orange);background:var(--orange-dim);
+  padding:4px 10px;border-radius:5px;white-space:nowrap;flex-shrink:0;
+}
+.cmd-desc { font-size:14px;color:var(--muted);line-height:1.5;margin-top:4px; }
+
+/* PRICING */
+.pricing-section { padding:100px 24px; background:var(--bg2); }
+.pricing-inner { max-width:480px;margin:0 auto;text-align:center; }
+.price-card {
+  background:var(--card);border:2px solid var(--orange);
+  border-radius:20px;padding:48px 40px;margin-top:48px;
+  position:relative;overflow:hidden;
+  box-shadow:0 0 60px rgba(247,147,26,0.1);
+}
+.price-card::before {
+  content:'';position:absolute;top:-100px;right:-100px;
+  width:300px;height:300px;
+  background:radial-gradient(ellipse,rgba(247,147,26,0.06),transparent 70%);
+}
+.price-popular {
+  position:absolute;top:20px;right:20px;
+  background:var(--orange);color:#000;
+  font-family:var(--mono);font-size:10px;font-weight:700;
+  padding:4px 12px;border-radius:20px;letter-spacing:0.08em;
+}
+.price-name { font-family:var(--mono);font-size:12px;letter-spacing:0.12em;color:var(--muted);margin-bottom:16px; }
+.price-amount { font-size:72px;font-weight:800;letter-spacing:-0.04em;line-height:1; }
+.price-amount span { font-size:24px;color:var(--muted);font-weight:400; }
+.price-once { font-size:13px;color:var(--muted);margin-top:6px;margin-bottom:32px; }
+.price-features { list-style:none;text-align:left;margin-bottom:36px; }
+.price-features li {
+  display:flex;align-items:flex-start;gap:12px;
+  padding:10px 0;border-bottom:1px solid var(--border);
+  font-size:15px;color:var(--text);
+}
+.price-features li:last-child { border-bottom:none; }
+.price-features li::before { content:"✓";color:var(--green);font-weight:700;flex-shrink:0; }
+.guarantee { font-size:13px;color:var(--muted);margin-top:20px;line-height:1.5; }
+
+/* WORKS WITH */
+.works-section { padding:80px 24px; max-width:1100px;margin:0 auto;text-align:center; }
+.tools-row { display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-top:40px; }
+.tool-badge {
+  background:var(--card);border:1px solid var(--border);
+  font-family:var(--mono);font-size:12px;color:var(--muted);
+  padding:10px 20px;border-radius:8px;
+  transition:border-color 0.2s,color 0.2s;
+}
+.tool-badge:hover { border-color:var(--muted);color:var(--text); }
+
+/* FOOTER */
+footer {
+  padding:40px 48px;border-top:1px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;
+  flex-wrap:wrap;gap:16px;
+}
+.footer-left { font-family:var(--mono);font-size:12px;color:var(--muted); }
+.footer-right { display:flex;gap:24px; }
+.footer-right a { font-size:13px;color:var(--muted);text-decoration:none;transition:color 0.2s; }
+.footer-right a:hover { color:var(--text); }
+
+@media(max-width:768px){
+  nav { padding:16px 20px; }
+  .nav-links { display:none; }
+  .steps { grid-template-columns:1fr; }
+  .commands-grid { grid-template-columns:1fr; }
+  .demo-macro-grid { grid-template-columns:1fr 1fr; }
+  .demo-yields { grid-template-columns:1fr 1fr; }
+  .demo-watchlist { grid-template-columns:1fr; }
+  footer { flex-direction:column;text-align:center; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">☀️ CryptoMorning</div>
+  <div class="nav-links">
+    <a href="#demo">Demo</a>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+    <a href="https://x.com/plus8bit" target="_blank">@plus8bit</a>
+    <a href="https://plus8bit.gumroad.com/l/cryptomorning" target="_blank" class="nav-cta">Get it — $9</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">
+    <span class="pulse"></span>
+    BUILT FOR DEFI INVESTORS
+  </div>
+  <h1>Stop checking<br><em>5 crypto apps</em><br>every morning.</h1>
+  <p class="hero-sub">
+    Type <strong style="color:#f0f6fc;font-family:'Space Mono',monospace;">gm</strong> and get prices, DeFi TVL, whale alerts + one honest market take. In under 60 seconds.
+  </p>
+  <div class="hero-actions">
+    <a href="https://plus8bit.gumroad.com/l/cryptomorning" target="_blank" class="btn-primary">
+      Get CryptoMorning — $9
+    </a>
+    <a href="#demo" class="btn-secondary">See sample output ↓</a>
+  </div>
+  <div class="stats-row">
+    <div class="stat">
+      <div class="stat-num">60s</div>
+      <div class="stat-label">Full briefing time</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">5→1</div>
+      <div class="stat-label">Apps replaced</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">$9</div>
+      <div class="stat-label">One-time price</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">2min</div>
+      <div class="stat-label">Setup time</div>
+    </div>
+  </div>
+</section>
+
+<!-- DEMO -->
+<section id="demo" style="padding:100px 24px;max-width:900px;margin:0 auto;">
+  <div class="section-label">SAMPLE OUTPUT</div>
+  <div class="section-title">What you get every morning</div>
+  <p class="section-sub">Real output from March 1, 2026 — during the $128B market wipeout.</p>
+
+  <div class="demo-wrap">
+    <div class="demo-glow"></div>
+    <div class="demo-card">
+      <div class="demo-topbar">
+        <div class="demo-dots">
+          <span></span><span></span><span></span>
+        </div>
+        <div class="demo-topbar-title">CryptoMorning AI — Claude.ai Project</div>
+        <div class="live-badge"><span class="live-dot"></span>LIVE DATA</div>
+      </div>
+      <div class="demo-body">
+        <div class="demo-header-title">
+          <div class="sun">☀️</div>
+          <h2>CRYPTO MORNING BRIEFING</h2>
+          <div class="dt">Sunday, March 1, 2026 — 11:02 UTC</div>
+        </div>
+        <div class="demo-divider"></div>
+
+        <div class="demo-section-label">📊 MACRO SNAPSHOT</div>
+        <div class="demo-macro-grid">
+          <div class="demo-macro-card">
+            <div class="demo-macro-label">Bitcoin</div>
+            <div class="demo-macro-price">$66,629</div>
+            <div class="demo-macro-change neg">▼ -0.3%</div>
+            <div class="demo-macro-meta">Dominance: 58.8%</div>
+          </div>
+          <div class="demo-macro-card">
+            <div class="demo-macro-label">Ethereum</div>
+            <div class="demo-macro-price">$1,953</div>
+            <div class="demo-macro-change neg">▼ -2.1%</div>
+            <div class="demo-macro-meta">ETH/BTC: 0.029</div>
+          </div>
+          <div class="demo-macro-card">
+            <div class="demo-macro-label">Total Market Cap</div>
+            <div class="demo-macro-price">$2.29T</div>
+            <div class="demo-macro-change neg">▼ -1.4%</div>
+            <div class="demo-macro-meta">24h Vol: $94B</div>
+          </div>
+        </div>
+        <div class="demo-sentiment">
+          <div class="demo-fear-num">14</div>
+          <div>
+            <div class="demo-fear-label">Extreme Fear</div>
+            <div class="demo-fear-desc">Geopolitical shockwaves from US/Israeli strikes on Iran crashed BTC to ~$63K. Capitulation-level fear — historically precedes reversals, but don't dismiss the macro backdrop.</div>
+          </div>
+        </div>
+
+        <div class="demo-divider"></div>
+        <div class="demo-section-label">💼 YOUR WATCHLIST</div>
+        <div class="demo-watchlist">
+          <div class="demo-token">
+            <span class="demo-token-name">BTC</span>
+            <span class="demo-token-price">$66,629 <span class="neg">-0.3%</span></span>
+            <span class="demo-token-ctx">Whale txns 5yr high</span>
+          </div>
+          <div class="demo-token">
+            <span class="demo-token-name">ETH</span>
+            <span class="demo-token-price">$1,953 <span class="neg">-2.1%</span></span>
+            <span class="demo-token-ctx">$515M longs wiped</span>
+          </div>
+          <div class="demo-token">
+            <span class="demo-token-name">AAVE</span>
+            <span class="demo-token-price">$115.4 <span class="neg">-1.9%</span></span>
+            <span class="demo-token-ctx">TVL $36B→$26.5B</span>
+          </div>
+          <div class="demo-token">
+            <span class="demo-token-name">PENDLE</span>
+            <span class="demo-token-price">$1.32 <span class="pos">+3.8%</span></span>
+            <span class="demo-token-ctx">13.6% APY holding</span>
+          </div>
+        </div>
+
+        <div class="demo-divider"></div>
+        <div class="demo-section-label">🏦 DEFI PULSE</div>
+        <div style="background:#0d1220;border:1px solid var(--border);border-radius:6px;padding:10px 14px;font-size:11px;color:#c9d1d9;margin-bottom:10px;">
+          Total TVL: <strong style="color:#f0f6fc;">$94.9B</strong> &nbsp;·&nbsp; Top mover: Aave <span class="neg">-26% TVL</span> &nbsp;·&nbsp; Justin Sun pulled $910M → Spark
+        </div>
+        <div class="demo-yields">
+          <div class="demo-yield">
+            <div class="demo-yield-proto">Pendle / Ethena</div>
+            <div class="demo-yield-apy">30%</div>
+            <div class="demo-yield-asset">USDe yield token</div>
+          </div>
+          <div class="demo-yield">
+            <div class="demo-yield-proto">Ethena sUSDe</div>
+            <div class="demo-yield-apy">9–12%</div>
+            <div class="demo-yield-asset">Staking + Pendle PT</div>
+          </div>
+          <div class="demo-yield">
+            <div class="demo-yield-proto">Aave v3</div>
+            <div class="demo-yield-apy">3–8%</div>
+            <div class="demo-yield-asset">USDC / USDT / DAI</div>
+          </div>
+        </div>
+
+        <div class="demo-divider"></div>
+        <div class="demo-section-label">🐋 WHALE & ON-CHAIN</div>
+        <ul class="demo-whale-list">
+          <li>BTC whales: <strong>14,686 transactions</strong> in 12h — highest since early 2021. Repositioning, not panic selling.</li>
+          <li><strong>pension-usdt.eth</strong> closed BTC long, locked $466K profit pre-Iran escalation. Smart money de-risked early.</li>
+          <li>BlackRock moved significant BTC into IBIT wallets. Institutional accumulation signal.</li>
+        </ul>
+
+        <div class="demo-divider"></div>
+        <div class="demo-section-label">💬 HONEST TAKE</div>
+        <div class="demo-honest">
+          Fear & Greed at 14 is a gift if you have conviction — not if you're leveraged. BTC held $63K twice under serious geopolitical shock, which is actually bullish vs. how crypto used to react to wars. Pendle + Ethena stacking 30% on stablecoins while the market bleeds is exactly the opportunity that disappears fast. Position sizing &gt; price prediction today.
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" class="how-section">
+  <div class="how-inner">
+    <div class="section-label">HOW IT WORKS</div>
+    <div class="section-title">Setup once.<br>Works forever.</div>
+    <p class="section-sub">No code. No API keys. No subscriptions to new tools.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h3>Download the file</h3>
+        <p>You get a single CLAUDE.md file — a plain text instruction set for your AI.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h3>Upload to your AI</h3>
+        <p>Add it to Claude.ai Projects, Antigravity, OpenClaw, or any tool that supports system instructions. Takes 2 minutes.</p>
+        <div class="step-connector"></div>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h3>Type "gm"</h3>
+        <p>Every morning, one command. Full briefing with prices, DeFi, whales, and an honest take. In under 60 seconds.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COMMANDS -->
+<section class="commands-section">
+  <div class="section-label">COMMANDS</div>
+  <div class="section-title">More than just "gm"</div>
+  <p class="section-sub">On-demand intelligence for any moment in your trading day.</p>
+
+  <div class="commands-grid">
+    <div class="cmd-card">
+      <div><div class="cmd-code">gm</div></div>
+      <div class="cmd-desc">Full morning briefing — macro, watchlist, DeFi, whales, honest take.</div>
+    </div>
+    <div class="cmd-card">
+      <div><div class="cmd-code">whales</div></div>
+      <div class="cmd-desc">On-chain whale movements filtered for your specific tokens.</div>
+    </div>
+    <div class="cmd-card">
+      <div><div class="cmd-code">defi</div></div>
+      <div class="cmd-desc">DeFi TVL update, top protocol movers, and best yields right now.</div>
+    </div>
+    <div class="cmd-card">
+      <div><div class="cmd-code">price SOL</div></div>
+      <div class="cmd-desc">Quick price check with 24h context for any token.</div>
+    </div>
+    <div class="cmd-card">
+      <div><div class="cmd-code">roast my portfolio</div></div>
+      <div class="cmd-desc">Honest critique of your allocation. No sugarcoating.</div>
+    </div>
+    <div class="cmd-card">
+      <div><div class="cmd-code">compare ETH vs SOL</div></div>
+      <div class="cmd-desc">7-day side-by-side performance comparison.</div>
+    </div>
+    <div class="cmd-card">
+      <div><div class="cmd-code">add AAVE PENDLE</div></div>
+      <div class="cmd-desc">Add tokens to your personal watchlist instantly.</div>
+    </div>
+    <div class="cmd-card">
+      <div><div class="cmd-code">explain restaking</div></div>
+      <div class="cmd-desc">Plain English breakdowns of any DeFi concept.</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="pricing-section">
+  <div class="pricing-inner">
+    <div class="section-label" style="text-align:center;">PRICING</div>
+    <div class="section-title" style="text-align:center;">Simple.<br>One-time.</div>
+
+    <div class="price-card">
+      <div class="price-popular">BEST VALUE</div>
+      <div class="price-name">CRYPTOMORNING AI</div>
+      <div class="price-amount">$9<span>/once</span></div>
+      <div class="price-once">Pay once. Use forever. All updates included.</div>
+      <ul class="price-features">
+        <li>Complete CLAUDE.md prompt file</li>
+        <li>README with setup for all major AI tools</li>
+        <li>Default watchlist: BTC, ETH, SOL</li>
+        <li>All 10+ on-demand commands</li>
+        <li>All future updates — free</li>
+      </ul>
+      <a href="https://plus8bit.gumroad.com/l/cryptomorning" target="_blank" class="btn-primary" style="width:100%;justify-content:center;font-size:18px;padding:18px;">
+        Get CryptoMorning — $9
+      </a>
+      <p class="guarantee">30-day money-back guarantee. Not satisfied? Email for a full refund. No questions asked.</p>
+    </div>
+  </div>
+</section>
+
+<!-- WORKS WITH -->
+<section class="works-section">
+  <div class="section-label">COMPATIBILITY</div>
+  <div class="section-title" style="font-size:clamp(28px,4vw,40px);">Works with every major AI tool</div>
+  <div class="tools-row">
+    <div class="tool-badge">Claude.ai Projects</div>
+    <div class="tool-badge">Antigravity</div>
+    <div class="tool-badge">OpenClaw</div>
+    <div class="tool-badge">Windsurf</div>
+    <div class="tool-badge">Cursor</div>
+    <div class="tool-badge">Any AI with System Instructions</div>
+  </div>
+  <p style="margin-top:32px;font-size:14px;color:var(--muted);">Best results with Claude Sonnet 4.6 or higher.</p>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-left">
+    ☀️ CryptoMorning AI — built by <a href="https://x.com/plus8bit" style="color:var(--orange);text-decoration:none;">@plus8bit</a>
+  </div>
+  <div class="footer-right">
+    <a href="https://x.com/plus8bit" target="_blank">Twitter</a>
+    <a href="https://plus8bit.gumroad.com/l/CryptoMorning_FreeGuide" target="_blank">Free Guide</a>
+    <a href="https://plus8bit.gumroad.com/l/cryptomorning" target="_blank">Get it — $9</a>
+  </div>
+</footer>
+
+</body>
+</html>
