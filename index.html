@@ -3,10 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>CryptoMorning AI — Full Market Briefing in 60 Seconds</title>
+<title>CryptoMorning AI — Free Crypto Briefing in 60 Seconds</title>
+<meta name="description" content="A free AI prompt for a daily crypto briefing with prices, DeFi TVL, whale activity, and one honest market take.">
+<meta property="og:title" content="CryptoMorning AI — Free Crypto Briefing in 60 Seconds">
+<meta property="og:description" content="Download the free prompt, add it to your AI, and type gm.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://plus8bit.github.io/cryptomorning/">
+<meta property="og:image" content="https://plus8bit.github.io/cryptomorning/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="CryptoMorning AI, crypto in 60 seconds, free download">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://plus8bit.github.io/cryptomorning/og.png">
+<meta name="twitter:image:alt" content="CryptoMorning AI, crypto in 60 seconds, free download">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>☀️</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:wght@400;500;600;700;800https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;700;800&display=swapdisplay=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&amp;family=Space+Mono:wght@400;700&amp;display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
 
@@ -299,39 +311,38 @@ nav {
 }
 .cmd-desc { font-size:14px;color:var(--muted);line-height:1.5;margin-top:4px; }
 
-/* PRICING */
-.pricing-section { padding:100px 24px; background:var(--bg2); }
-.pricing-inner { max-width:480px;margin:0 auto;text-align:center; }
-.price-card {
+/* DOWNLOAD */
+.download-section { padding:100px 24px; background:var(--bg2); }
+.download-inner { max-width:520px;margin:0 auto;text-align:center; }
+.download-card {
   background:var(--card);border:2px solid var(--orange);
   border-radius:20px;padding:48px 40px;margin-top:48px;
   position:relative;overflow:hidden;
   box-shadow:0 0 60px rgba(247,147,26,0.1);
 }
-.price-card::before {
+.download-card::before {
   content:'';position:absolute;top:-100px;right:-100px;
   width:300px;height:300px;
   background:radial-gradient(ellipse,rgba(247,147,26,0.06),transparent 70%);
 }
-.price-popular {
+.download-badge {
   position:absolute;top:20px;right:20px;
   background:var(--orange);color:#000;
   font-family:var(--mono);font-size:10px;font-weight:700;
   padding:4px 12px;border-radius:20px;letter-spacing:0.08em;
 }
-.price-name { font-family:var(--mono);font-size:12px;letter-spacing:0.12em;color:var(--muted);margin-bottom:16px; }
-.price-amount { font-size:72px;font-weight:800;letter-spacing:-0.04em;line-height:1; }
-.price-amount span { font-size:24px;color:var(--muted);font-weight:400; }
-.price-once { font-size:13px;color:var(--muted);margin-top:6px;margin-bottom:32px; }
-.price-features { list-style:none;text-align:left;margin-bottom:36px; }
-.price-features li {
+.download-name { font-family:var(--mono);font-size:12px;letter-spacing:0.12em;color:var(--muted);margin-bottom:16px; }
+.free-amount { font-size:72px;font-weight:800;letter-spacing:-0.04em;line-height:1; }
+.free-note { font-size:13px;color:var(--muted);margin-top:6px;margin-bottom:32px; }
+.download-features { list-style:none;text-align:left;margin-bottom:36px; }
+.download-features li {
   display:flex;align-items:flex-start;gap:12px;
   padding:10px 0;border-bottom:1px solid var(--border);
   font-size:15px;color:var(--text);
 }
-.price-features li:last-child { border-bottom:none; }
-.price-features li::before { content:"✓";color:var(--green);font-weight:700;flex-shrink:0; }
-.guarantee { font-size:13px;color:var(--muted);margin-top:20px;line-height:1.5; }
+.download-features li:last-child { border-bottom:none; }
+.download-features li::before { content:"✓";color:var(--green);font-weight:700;flex-shrink:0; }
+.download-trust { font-size:13px;color:var(--muted);margin-top:20px;line-height:1.5; }
 
 /* WORKS WITH */
 .works-section { padding:80px 24px; max-width:1100px;margin:0 auto;text-align:center; }
@@ -375,9 +386,9 @@ footer {
   <div class="nav-links">
     <a href="#demo">Demo</a>
     <a href="#how">How it works</a>
-    <a href="#pricing">Pricing</a>
+    <a href="#download">Download</a>
     <a href="https://x.com/plus8bit" target="_blank">@plus8bit</a>
-    <a href="https://plus8bit.gumroad.com/l/cryptomorning" target="_blank" class="nav-cta">Get it — $9</a>
+    <a href="./CryptoMorningBriefing.zip" download="CryptoMorningBriefing.zip" class="nav-cta">Download free</a>
   </div>
 </nav>
 
@@ -389,11 +400,11 @@ footer {
   </div>
   <h1>Stop checking<br><em>5 crypto apps</em><br>every morning.</h1>
   <p class="hero-sub">
-    Type <strong style="color:#f0f6fc;font-family:'Space Mono',monospace;">gm</strong> and get prices, DeFi TVL, whale alerts + one honest market take. In under 60 seconds.
+    Download the prompt, add it to your AI, then type <strong style="color:#f0f6fc;font-family:'Space Mono',monospace;">gm</strong> for prices, DeFi TVL, whale alerts + one honest market take.
   </p>
   <div class="hero-actions">
-    <a href="https://plus8bit.gumroad.com/l/cryptomorning" target="_blank" class="btn-primary">
-      Get CryptoMorning — $9
+    <a href="./CryptoMorningBriefing.zip" download="CryptoMorningBriefing.zip" class="btn-primary" aria-label="Download CryptoMorning Briefing ZIP for free">
+      Download free ZIP ↓
     </a>
     <a href="#demo" class="btn-secondary">See sample output ↓</a>
   </div>
@@ -407,8 +418,8 @@ footer {
       <div class="stat-label">Apps replaced</div>
     </div>
     <div class="stat">
-      <div class="stat-num">$9</div>
-      <div class="stat-label">One-time price</div>
+      <div class="stat-num">$0</div>
+      <div class="stat-label">Free forever</div>
     </div>
     <div class="stat">
       <div class="stat-num">2min</div>
@@ -519,7 +530,7 @@ footer {
         </div>
 
         <div class="demo-divider"></div>
-        <div class="demo-section-label">🐋 WHALE & ON-CHAIN</div>
+        <div class="demo-section-label">🐋 WHALE &amp; ON-CHAIN</div>
         <ul class="demo-whale-list">
           <li>BTC whales: <strong>14,686 transactions</strong> in 12h — highest since early 2021. Repositioning, not panic selling.</li>
           <li><strong>pension-usdt.eth</strong> closed BTC long, locked $466K profit pre-Iran escalation. Smart money de-risked early.</li>
@@ -529,7 +540,7 @@ footer {
         <div class="demo-divider"></div>
         <div class="demo-section-label">💬 HONEST TAKE</div>
         <div class="demo-honest">
-          Fear & Greed at 14 is a gift if you have conviction — not if you're leveraged. BTC held $63K twice under serious geopolitical shock, which is actually bullish vs. how crypto used to react to wars. Pendle + Ethena stacking 30% on stablecoins while the market bleeds is exactly the opportunity that disappears fast. Position sizing &gt; price prediction today.
+          Fear &amp; Greed at 14 is a gift if you have conviction — not if you're leveraged. BTC held $63K twice under serious geopolitical shock, which is actually bullish vs. how crypto used to react to wars. Pendle + Ethena stacking 30% on stablecoins while the market bleeds is exactly the opportunity that disappears fast. Position sizing &gt; price prediction today.
         </div>
       </div>
     </div>
@@ -607,28 +618,28 @@ footer {
   </div>
 </section>
 
-<!-- PRICING -->
-<section id="pricing" class="pricing-section">
-  <div class="pricing-inner">
-    <div class="section-label" style="text-align:center;">PRICING</div>
-    <div class="section-title" style="text-align:center;">Simple.<br>One-time.</div>
+<!-- DOWNLOAD -->
+<section id="download" class="download-section">
+  <div class="download-inner">
+    <div class="section-label" style="text-align:center;">FREE DOWNLOAD</div>
+    <div class="section-title" style="text-align:center;">No checkout.<br>Just download.</div>
 
-    <div class="price-card">
-      <div class="price-popular">BEST VALUE</div>
-      <div class="price-name">CRYPTOMORNING AI</div>
-      <div class="price-amount">$9<span>/once</span></div>
-      <div class="price-once">Pay once. Use forever. All updates included.</div>
-      <ul class="price-features">
+    <div class="download-card">
+      <div class="download-badge">FREE FOREVER</div>
+      <div class="download-name">CRYPTOMORNING AI</div>
+      <div class="free-amount">$0</div>
+      <div class="free-note">No email. No account. Unzip and use it.</div>
+      <ul class="download-features">
         <li>Complete CLAUDE.md prompt file</li>
         <li>README with setup for all major AI tools</li>
         <li>Default watchlist: BTC, ETH, SOL</li>
         <li>All 10+ on-demand commands</li>
-        <li>All future updates — free</li>
+        <li>No checkout or subscription</li>
       </ul>
-      <a href="https://plus8bit.gumroad.com/l/cryptomorning" target="_blank" class="btn-primary" style="width:100%;justify-content:center;font-size:18px;padding:18px;">
-        Get CryptoMorning — $9
+      <a href="./CryptoMorningBriefing.zip" download="CryptoMorningBriefing.zip" class="btn-primary" style="width:100%;justify-content:center;font-size:18px;padding:18px;" aria-label="Download CryptoMorning Briefing ZIP for free">
+        Download CryptoMorning ZIP ↓
       </a>
-      <p class="guarantee">30-day money-back guarantee. Not satisfied? Email for a full refund. No questions asked.</p>
+      <p class="download-trust">Includes CLAUDE.md + README.txt · 2-minute setup</p>
     </div>
   </div>
 </section>
@@ -655,8 +666,7 @@ footer {
   </div>
   <div class="footer-right">
     <a href="https://x.com/plus8bit" target="_blank">Twitter</a>
-    <a href="https://plus8bit.gumroad.com/l/CryptoMorning_FreeGuide" target="_blank">Free Guide</a>
-    <a href="https://plus8bit.gumroad.com/l/cryptomorning" target="_blank">Get it — $9</a>
+    <a href="./CryptoMorningBriefing.zip" download="CryptoMorningBriefing.zip">Download free ZIP</a>
   </div>
 </footer>
 
